@@ -1,0 +1,141 @@
+html{
+    background-color: black;
+}
+
+
+
+body {
+    margin: 0;
+    padding: 24px;
+    background-color: #141414;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: "Poppins", sans-serif;
+  }
+
+.card {
+  background-color: #1f1f1f;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 12px;
+  width: 300px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease;
+  transform-style: preserve-3d;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    border-radius: 8px;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+      circle at var(--x, 50%) var(--y, 50%),
+      rgba(155, 155, 155, 0.08),   /* much lighter green glow */
+      transparent 40%             /* fades quicker */
+    );
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  
+  
+  
+
+/* text-style */
+h1{
+    margin-top: 0;
+    font-size: 40px;
+}
+
+.card h1 {
+    margin: 5px 0;
+    font-size: 26px;
+  }
+
+  .card h2 {
+   
+    font-size: 14px;
+    font-weight: normal;
+    color: #a6ff47;
+    display: flex;          
+    align-items: center;    
+    justify-content: center; 
+    gap: 6px; 
+  }
+
+
+  .card p {
+    
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #cccccc;
+  }
+
+  
+
+/* layout */
+
+.card {
+    background-color: #1f1f1f;
+    color: white;
+    text-align: center;
+    padding: 30px 50px;
+    border-radius: 12px;
+    width: 500px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+@media(max-width: 400px){
+    .card{
+        padding: 8%;
+    }
+}
+
+
+img{
+    width: 100px;
+    border-radius: 50px;
+    
+}
+
+
+
+
+
+/* button */
+
+.card .btn {
+    display: block;
+    width: 80%;      
+    max-width: 400px;  
+    margin: 8px auto;  
+    padding: 10px;
+    background-color: #333333;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: regular;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+.btn:hover{
+    background-color: #a6ff47;
+    color: #1f1f1f;
+}
+
+.btn:active {
+    background-color: #5a971a;
+    color: #000000;
+}

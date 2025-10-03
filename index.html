@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="css/style.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Happy+Monkey&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <title>profile card</title>
+
+    </head>
+
+    
+    <body>
+            <div class="card">
+                <img src="image/noohu Photo.jpg" alt="noohu">
+
+                <h1>Noohu</h1>
+                <h2> <i class="fa-solid fa-location-dot"></i> india  </h2>
+                <p>Product designer | Frontend developer</p>
+
+        
+                <a href="https://www.linkedin.com/in/mohamed-noohu-4908271a9/" class="btn">Linkedin</a>
+                <a href="#" class="btn">Website</a>
+                <a href="#" class="btn">Instgram</a>
+                <a href="#" class="btn">Github</a>
+       
+            </div>
+        
+            <script>
+               const card = document.querySelector('.card');
+const gradient = document.querySelector('.card::before'); // pseudo-element handled via style
+
+card.addEventListener('mousemove', (e) => {
+  const rect = card.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const centerX = rect.width / 2;
+  const centerY = rect.height / 2;
+
+  const rotateX = ((y - centerY) / centerY) * 10;
+  const rotateY = ((x - centerX) / centerX) * 10;
+
+  card.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg)`;
+
+  // update gradient by shifting background position
+  card.style.setProperty('--x', `${x}px`);
+  card.style.setProperty('--y', `${y}px`);
+});
+
+card.addEventListener('mouseleave', () => {
+  card.style.transform = `rotateX(0deg) rotateY(0deg)`;
+});
+              </script>
+    
+    
+        
+
+
+    </body>
+</html>
